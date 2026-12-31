@@ -1,0 +1,169 @@
+{
+  "commit": "1fbcf878b76ae7b6bd807e41fd69c63b72370ad4",
+  "pr": 3688,
+  "application": "PowerContext Desktop",
+  "version": "0.1.0",
+  "binary_sha256": "23c68c4ba1c38d29b674de2b2969c8c4c6d637e4e76f916afc4e5409e604ca3f",
+  "asset": "index-DtzFezMY.js",
+  "asset_sha256": "cc3ed7ce606d6f2eca4bc4b883786defcd8ebced83be2c2feae4745f6289c9fc",
+  "build": {
+    "profile": "Cargo dev, debug information disabled",
+    "custom_protocol": true,
+    "frontend": "Vite production assets",
+    "rustc": "1.95.0",
+    "node": "24.14.1",
+    "Tauri": "2.11.0",
+    "Tauri_test_runtime": false
+  },
+  "runtime": {
+    "platform": "Linux x86_64",
+    "Xvfb": "26.1",
+    "display": "1440x960",
+    "window": "1280x800",
+    "framebuffer_capture": true,
+    "webview": "1280x769",
+    "url": "tauri://localhost",
+    "WebKitGTK": "2.54.6",
+    "WebKitWebDriver": "2.54.6",
+    "GTK": "3.24.52",
+    "Wry": "0.55.1",
+    "libraries": [
+      "libgtk-3.so.0.2420.32",
+      "libjavascriptcoregtk-4.1.so.0.11.13",
+      "libwebkit2gtk-4.1.so.0.24.9"
+    ],
+    "processes": [
+      "Xvfb",
+      "WebKitWebDriver",
+      "powercontext-desktop",
+      "WebKitNetworkProcess",
+      "WebKitWebProcess"
+    ]
+  },
+  "server": {
+    "source_tree": "58d01097ae4cb662440f0917942e562faf8f28a3",
+    "package_version": "0.1.dev2790+g1b7026820.d20261231",
+    "api_contract": "1.6",
+    "database": "SQLite",
+    "data": "synthetic",
+    "authentication": "disabled on isolated loopback",
+    "external_models": false
+  },
+  "separate_workflow": {
+    "head": "1fbcf878b76ae7b6bd807e41fd69c63b72370ad4",
+    "helper": "desktop/tests/installed_linux_workflow.py::exercise_memory",
+    "helper_sha256": "3f69d450608fec028c818b7b72c27819441dd19e7a922ca0f0cae7f68f0ca446",
+    "native_window": true,
+    "unchanged_helper_passed": false,
+    "adapted_observation": "已保存 1 条记忆到当前空间",
+    "unchanged_helper_waited_for": "已保存到当前空间",
+    "package_installed": false,
+    "preexisting_synthetic_profile": true,
+    "results": {
+      "connectionAndExactScope": true,
+      "saveSearchExactRead": true,
+      "independentServerRead": true,
+      "clipboardContentPasteBack": true
+    }
+  },
+  "operating_system_package_installed": false,
+  "GNOME_qualification": false,
+  "main_runs": {
+    "en": {
+      "head": "1fbcf878b76ae7b6bd807e41fd69c63b72370ad4",
+      "language": "en",
+      "scope": "same verified space",
+      "query": "release",
+      "search_timeout_seconds": 15.22,
+      "detail_timeout_seconds": 15.15,
+      "backend_first_replies": [
+        200,
+        200
+      ],
+      "controlled_delay_seconds": 16.2,
+      "search_requests": 2,
+      "search_hits": 2,
+      "exact_requests": [
+        3,
+        3
+      ],
+      "same_artifact": true,
+      "latest_on_retry": 4,
+      "independent_current_read": "Monday",
+      "displayed_revision": 3,
+      "displayed_content": "Friday",
+      "duplicate_activations": [
+        "Enter x2",
+        "Space x2"
+      ],
+      "progress_visible_on_both_retries": true,
+      "desktop_writes": 0
+    },
+    "zh": {
+      "head": "1fbcf878b76ae7b6bd807e41fd69c63b72370ad4",
+      "language": "zh",
+      "scope": "same verified space",
+      "query": "release",
+      "search_timeout_seconds": 15.06,
+      "detail_timeout_seconds": 15.2,
+      "backend_first_replies": [
+        200,
+        200
+      ],
+      "controlled_delay_seconds": 16.2,
+      "search_requests": 2,
+      "search_hits": 2,
+      "exact_requests": [
+        3,
+        3
+      ],
+      "same_artifact": true,
+      "latest_on_retry": 4,
+      "independent_current_read": "Monday",
+      "displayed_revision": 3,
+      "displayed_content": "Friday",
+      "duplicate_activations": [
+        "Enter x2",
+        "Space x2"
+      ],
+      "progress_visible_on_both_retries": true,
+      "desktop_writes": 0
+    }
+  },
+  "additional": {
+    "head": "1fbcf878b76ae7b6bd807e41fd69c63b72370ad4",
+    "controlled_http": [
+      500,
+      404,
+      403
+    ],
+    "repeated_failure_keyboard_focus": true,
+    "double_click_search_retry_reads": 1,
+    "double_click_detail_retry_reads": 1,
+    "fresh_empty_after_failure": true,
+    "delayed_result_ignored_after": [
+      "query change",
+      "entry change",
+      "space change"
+    ],
+    "simulated_missing_revision_3": "reported without substitution",
+    "simulated_access_loss": "cleared rows and details, recovered via fresh search",
+    "desktop_writes": 0
+  },
+  "lifecycle": {
+    "head": "1fbcf878b76ae7b6bd807e41fd69c63b72370ad4",
+    "separate_save_case": {
+      "explicitly_requested_saves": 1,
+      "observed_save_requests": 1,
+      "automatic_revision_1_http": [
+        500,
+        200
+      ],
+      "other_writes": 0,
+      "independent_server_confirmation": true
+    },
+    "connection_interruption": "Retry read returned to the original space",
+    "late_retry_after_connection_switch": "new connection retained",
+    "simulated_endpoint_change": "two real SQLite deployments with distinct Server IDs. UI cleared the old context and asked to confirm a connection."
+  }
+}

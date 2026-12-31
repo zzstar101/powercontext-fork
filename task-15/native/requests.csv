@@ -1,0 +1,9 @@
+language,operation,query,scope_alias,artifact_alias,revision,upstream_http,controlled_delay_s,upstream_result,desktop_result
+en,search_memory,release,A,,,200,16.2,2 hits,native timeout
+en,search_memory,release,A,,,200,,2 hits,retry succeeded
+en,get_artifact_revision,,A,M,3,200,16.2,Friday,native timeout
+en,get_artifact_revision,,A,M,3,200,,Friday,retry succeeded
+zh,search_memory,release,A,,,200,16.2,2 hits,native timeout
+zh,search_memory,release,A,,,200,,2 hits,retry succeeded
+zh,get_artifact_revision,,A,M,3,200,16.2,Friday,native timeout
+zh,get_artifact_revision,,A,M,3,200,,Friday,retry succeeded
