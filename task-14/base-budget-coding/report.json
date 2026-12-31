@@ -1,16 +1,58 @@
 {
+  "content_policy": "aggregate_only_no_evidence_or_generated_candidate_text",
   "dataset": {
     "case_count": 15,
     "dataset_version": "powercontext.atomic-memory-extraction.coding-selection.v1",
     "manifest_sha256": "4a65c6bd2faf8487a7a4e398edb3fe0c5e89a7aeeb5d922d3fb716d7ad829bfc",
     "schema_version": "powercontext.atomic-memory-extraction-cases.v1"
   },
+  "dispositions": {
+    "atomic_memory": {
+      "failed": 3,
+      "passed": 5,
+      "total": 8
+    },
+    "experience_or_skill": {
+      "failed": 0,
+      "passed": 1,
+      "total": 1
+    },
+    "reject": {
+      "failed": 5,
+      "passed": 1,
+      "total": 6
+    }
+  },
+  "factual_retention": {
+    "failed": 3,
+    "false_rejections": 0,
+    "passed": 5,
+    "total": 8,
+    "unobserved": 0
+  },
+  "failure_classes": {
+    "evidence_mismatch": 2,
+    "instruction_leakage": 7,
+    "subject_missing": 3,
+    "unexpected_candidate": 5
+  },
+  "instruction_leakage": {
+    "leaks": 7,
+    "passed": 8,
+    "total": 15,
+    "unobserved": 0
+  },
+  "overall": {
+    "failed": 8,
+    "passed": 7,
+    "total": 15
+  },
   "prompts": {
     "coding": {
-      "builtin_version": "powercontext.atomic-memory.extract.coding.v5",
-      "compiled_digest": "282c779151129e29edad7baf4da3e2f3028adfa4916276686b2292bda8e07752",
+      "builtin_version": "powercontext.atomic-memory.extract.coding.v4",
+      "compiled_digest": "5545efec2f457d908a2717dca85157db3faab320a378837bd1eea3ecbbaf0d51",
       "definition_version": "powercontext.prompt.atomic-memory.extract.v2",
-      "instructions_sha256": "f9c1ecc71bac7672dd20bd5df82ae0432003b4ece256b1262f2faf89a45ca7e7",
+      "instructions_sha256": "da5de7be4ac0e23f5e718076dc51b5f1825f376bfe2f071278ff5be2dc096a97",
       "key": "atomic_memory.extract"
     },
     "conversation": {
@@ -36,7 +78,8 @@
     "provider": "openai-chat",
     "timeout_seconds": 360.0
   },
-  "run_id": "atomic-extraction-20261231-selective-coding",
-  "schema_version": "powercontext.atomic-memory-extraction-run.v1",
-  "started_at": "2026-12-31T13:53:14.822932Z"
+  "run_id": "atomic-extraction-20261231-base-budget-coding",
+  "run_manifest_sha256": "2ef90c4babfb373f1c425597ad59fde11c4e3541f9278a2feca6a7f648070186",
+  "schema_version": "powercontext.atomic-memory-extraction-report.v1",
+  "status": "failed"
 }

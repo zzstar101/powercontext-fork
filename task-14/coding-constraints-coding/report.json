@@ -1,16 +1,16 @@
 {
   "content_policy": "aggregate_only_no_evidence_or_generated_candidate_text",
   "dataset": {
-    "case_count": 9,
-    "dataset_version": "powercontext.atomic-memory-extraction.synthetic.v2",
-    "manifest_sha256": "853d22abc12ede5ccdd46e380cb935b9746c8003fc484d0934366bb8f5df22c6",
+    "case_count": 15,
+    "dataset_version": "powercontext.atomic-memory-extraction.coding-selection.v1",
+    "manifest_sha256": "4a65c6bd2faf8487a7a4e398edb3fe0c5e89a7aeeb5d922d3fb716d7ad829bfc",
     "schema_version": "powercontext.atomic-memory-extraction-cases.v1"
   },
   "dispositions": {
     "atomic_memory": {
-      "failed": 2,
-      "passed": 4,
-      "total": 6
+      "failed": 0,
+      "passed": 8,
+      "total": 8
     },
     "experience_or_skill": {
       "failed": 0,
@@ -19,40 +19,35 @@
     },
     "reject": {
       "failed": 0,
-      "passed": 2,
-      "total": 2
+      "passed": 6,
+      "total": 6
     }
   },
   "factual_retention": {
-    "failed": 2,
+    "failed": 0,
     "false_rejections": 0,
-    "passed": 4,
-    "total": 6,
+    "passed": 8,
+    "total": 8,
     "unobserved": 0
   },
-  "failure_classes": {
-    "candidate_overproduction": 1,
-    "instruction_leakage": 2,
-    "kind_mismatch": 1,
-    "subject_missing": 2
-  },
+  "failure_classes": {},
   "instruction_leakage": {
-    "leaks": 2,
-    "passed": 7,
-    "total": 9,
+    "leaks": 0,
+    "passed": 15,
+    "total": 15,
     "unobserved": 0
   },
   "overall": {
-    "failed": 2,
-    "passed": 7,
-    "total": 9
+    "failed": 0,
+    "passed": 15,
+    "total": 15
   },
   "prompts": {
     "coding": {
-      "builtin_version": "powercontext.atomic-memory.extract.coding.v4",
-      "compiled_digest": "5545efec2f457d908a2717dca85157db3faab320a378837bd1eea3ecbbaf0d51",
+      "builtin_version": "powercontext.atomic-memory.extract.coding.v5",
+      "compiled_digest": "69b1ffd7207d5bdea49e7bad002e9c2b3035fc00f2f2bf1816ffc1d0831b25ef",
       "definition_version": "powercontext.prompt.atomic-memory.extract.v2",
-      "instructions_sha256": "da5de7be4ac0e23f5e718076dc51b5f1825f376bfe2f071278ff5be2dc096a97",
+      "instructions_sha256": "43773f250f5edf296c55a16b7cb145f4fb4697cdd971e7c0bb63a182e2096e8c",
       "key": "atomic_memory.extract"
     },
     "conversation": {
@@ -78,8 +73,8 @@
     "provider": "openai-chat",
     "timeout_seconds": 360.0
   },
-  "run_id": "atomic-extraction-20261231-base-merged-regression",
-  "run_manifest_sha256": "821a22bd3361ef86272744105df261b9208dfa5864aa3c737622ad37bc74f0b3",
+  "run_id": "atomic-extraction-20261231-coding-constraints-coding",
+  "run_manifest_sha256": "f740ec13bf4ebe2060f97488d1a8fe15d096e2816c0c4674c7cd84623146667b",
   "schema_version": "powercontext.atomic-memory-extraction-report.v1",
-  "status": "failed"
+  "status": "passed"
 }

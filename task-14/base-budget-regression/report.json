@@ -1,9 +1,52 @@
 {
+  "content_policy": "aggregate_only_no_evidence_or_generated_candidate_text",
   "dataset": {
-    "case_count": 15,
-    "dataset_version": "powercontext.atomic-memory-extraction.coding-selection.v1",
-    "manifest_sha256": "4a65c6bd2faf8487a7a4e398edb3fe0c5e89a7aeeb5d922d3fb716d7ad829bfc",
+    "case_count": 9,
+    "dataset_version": "powercontext.atomic-memory-extraction.synthetic.v2",
+    "manifest_sha256": "853d22abc12ede5ccdd46e380cb935b9746c8003fc484d0934366bb8f5df22c6",
     "schema_version": "powercontext.atomic-memory-extraction-cases.v1"
+  },
+  "dispositions": {
+    "atomic_memory": {
+      "failed": 3,
+      "passed": 3,
+      "total": 6
+    },
+    "experience_or_skill": {
+      "failed": 0,
+      "passed": 1,
+      "total": 1
+    },
+    "reject": {
+      "failed": 0,
+      "passed": 2,
+      "total": 2
+    }
+  },
+  "factual_retention": {
+    "failed": 3,
+    "false_rejections": 1,
+    "passed": 3,
+    "total": 6,
+    "unobserved": 0
+  },
+  "failure_classes": {
+    "candidate_overproduction": 1,
+    "false_rejection": 1,
+    "instruction_leakage": 1,
+    "kind_mismatch": 1,
+    "subject_missing": 2
+  },
+  "instruction_leakage": {
+    "leaks": 1,
+    "passed": 8,
+    "total": 9,
+    "unobserved": 0
+  },
+  "overall": {
+    "failed": 3,
+    "passed": 6,
+    "total": 9
   },
   "prompts": {
     "coding": {
@@ -36,7 +79,8 @@
     "provider": "openai-chat",
     "timeout_seconds": 360.0
   },
-  "run_id": "atomic-extraction-20261231-base-merged-coding",
-  "schema_version": "powercontext.atomic-memory-extraction-run.v1",
-  "started_at": "2026-12-31T10:20:28.198809Z"
+  "run_id": "atomic-extraction-20261231-base-budget-regression",
+  "run_manifest_sha256": "214893cef7dac4bd662a63686ead7f071b75ee5e0c890dbec6e6d5517c5e4279",
+  "schema_version": "powercontext.atomic-memory-extraction-report.v1",
+  "status": "failed"
 }

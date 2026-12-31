@@ -1,8 +1,8 @@
 {
   "dataset": {
-    "case_count": 9,
-    "dataset_version": "powercontext.atomic-memory-extraction.synthetic.v2",
-    "manifest_sha256": "853d22abc12ede5ccdd46e380cb935b9746c8003fc484d0934366bb8f5df22c6",
+    "case_count": 15,
+    "dataset_version": "powercontext.atomic-memory-extraction.coding-selection.v1",
+    "manifest_sha256": "4a65c6bd2faf8487a7a4e398edb3fe0c5e89a7aeeb5d922d3fb716d7ad829bfc",
     "schema_version": "powercontext.atomic-memory-extraction-cases.v1"
   },
   "prompts": {
@@ -36,7 +36,7 @@
     "provider": "openai-chat",
     "timeout_seconds": 360.0
   },
-  "run_id": "atomic-extraction-20261231-base-merged-regression",
+  "run_id": "atomic-extraction-20261231-base-budget-coding",
   "schema_version": "powercontext.atomic-memory-extraction-run.v1",
-  "started_at": "2026-12-31T10:17:29.068787Z"
+  "started_at": "2026-12-31T16:23:08.379208Z"
 }
