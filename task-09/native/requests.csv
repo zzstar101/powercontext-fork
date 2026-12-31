@@ -1,0 +1,41 @@
+run,operation,query,query_field,limit,cursor_supplied,rows_from_SQLite,upstream_http,relay_http,outcome
+English,list_scopes,,,50,False,50,200,200,forwarded
+English,list_scopes,,,50,False,50,200,200,forwarded
+English,list_scopes,ase Ass,title,50,False,2,200,200,forwarded
+English,list_scopes,,,50,False,50,200,200,forwarded
+English,list_scopes,ase Ass,title,50,False,2,200,200,forwarded
+English,list_scopes,,,50,False,50,200,200,forwarded
+English,list_scopes,,,50,True,8,200,200,forwarded
+English,list_scopes,,,50,False,50,200,200,forwarded
+English,list_scopes,,,50,True,8,200,200,forwarded
+English,list_scopes,,,50,False,50,200,200,forwarded
+English,list_scopes,ase Ass,title,50,False,2,200,200,forwarded
+English,list_scopes,,,50,False,50,200,200,forwarded
+English,list_scopes,,,50,False,50,200,200,forwarded
+English,list_scopes,Atlas,title,50,False,50,200,200,forwarded
+English,list_scopes,Atlas,title,50,True,2,200,200,forwarded
+English,list_scopes,,,50,False,50,200,200,forwarded
+English,list_scopes,NoMatchingProject,title,50,False,0,200,200,forwarded
+English,list_scopes,,,50,False,50,200,200,forwarded
+English,list_scopes,Atlas,title,50,False,50,200,200,client closed before response
+English,list_scopes,,,50,False,50,200,200,forwarded
+English,list_scopes,ase Ass,title,50,False,2,200,200,forwarded
+English,list_scopes,,,50,False,50,200,200,forwarded
+English,list_scopes,ase Ass,title,50,False,2,200,500,simulated status
+English,list_scopes,ase Ass,title,50,False,2,200,200,forwarded
+English,list_scopes,,,50,False,50,200,200,forwarded
+English,list_scopes,Release,title,50,False,2,200,200,forwarded
+English,get_connection_identity,,,,,,,,controlled connection drop
+North,list_scopes,,,50,False,50,200,200,forwarded
+North,list_scopes,Assistant,title,50,False,1,200,200,forwarded
+North,list_scopes,,,50,False,50,200,200,forwarded
+North,list_scopes,,,50,True,1,200,200,forwarded
+North,list_scopes,,,50,False,50,200,200,forwarded
+North,list_scopes,,,50,True,1,200,400,simulated status
+North,list_scopes,,,50,False,50,200,200,forwarded
+North,list_scopes,,,50,False,50,200,403,simulated status
+North,list_scopes,,,50,False,50,200,200,forwarded
+North,list_scopes,Release,title,50,False,2,200,200,client closed before response
+North,get_server_info,,,,,,200,200,controlled omission of list_scopes
+South,list_scopes,,,50,False,2,200,200,forwarded
+South,list_scopes,Release,title,50,False,1,200,200,forwarded

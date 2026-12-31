@@ -1,0 +1,10 @@
+observation,scope_alias,requests_or_checks,outcome
+list_scopes for installed,directory,1,"2 matches on title, limit 50"
+get_scope for chosen ID,target on page 2,1,HTTP 200
+remember_memory,target on page 2,1,HTTP 200
+"exact reads through relay, UI and independent helper combined",target on page 2,3,"same artifact and revision, HTTP 200"
+separate marker search before and after,target on page 2,2,0 to 1 hits
+separate marker search before and after,same title on page 1,2,0 to 0 hits
+separate marker search before and after,default,2,0 to 0 hits
+independent exact read after UI workflow,target on page 2,1,text matched the one saved note
+existing note read before and after,target on page 2,2,original text preserved

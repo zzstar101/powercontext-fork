@@ -1,0 +1,180 @@
+{
+  "commit": "5cad197783699a3e41117910c9a493d95dad2779",
+  "pr": 3691,
+  "application": "PowerContext Desktop",
+  "version": "0.1.0",
+  "binary_sha256": "23bafcf9c66ac3232be92a0e6405323aabefa77767456823ab79e8286fd504fb",
+  "asset": "index-cC8mAyxj.js",
+  "asset_sha256": "10480b0f08b8b51b521cb0f29ef37006e15d2fc06e99b7ac008ed55c31f7fc15",
+  "build": {
+    "profile": "Cargo dev, debug information disabled",
+    "custom_protocol": true,
+    "frontend": "Vite production assets",
+    "rustc": "1.95.0",
+    "node": "24.14.1",
+    "Tauri": "2.11.0",
+    "Tauri_test_runtime": false
+  },
+  "runtime": {
+    "platform": "Linux x86_64",
+    "Xvfb": "26.1",
+    "display": "1440x960",
+    "window": "1280x800",
+    "framebuffer_capture": true,
+    "webview": "1280x769",
+    "url": "tauri://localhost",
+    "WebKitGTK": "2.54.6",
+    "WebKitWebDriver": "2.54.6",
+    "GTK": "3.24.52",
+    "Wry": "0.55.1",
+    "libraries": [
+      "libgtk-3.so.0.2420.32",
+      "libjavascriptcoregtk-4.1.so.0.11.13",
+      "libwebkit2gtk-4.1.so.0.24.9"
+    ],
+    "processes": [
+      "Xvfb",
+      "WebKitWebDriver",
+      "powercontext-desktop",
+      "WebKitNetworkProcess",
+      "WebKitWebProcess"
+    ]
+  },
+  "server": {
+    "source_tree": "58d01097ae4cb662440f0917942e562faf8f28a3",
+    "package_version": "0.1.dev2790+g1b7026820.d20261231",
+    "api_contract": "1.6",
+    "database": "SQLite",
+    "data": "synthetic",
+    "authentication": "disabled on isolated loopback",
+    "external_models": false
+  },
+  "separate_workflow": {
+    "workflow": "desktop/tests/installed_linux_workflow.py::exercise_memory",
+    "workflow_sha256": "758a88a6e91847fb14401e6d82c13e278f854c4951b7d93f9651a9c86802b068",
+    "workflow_git_blob": "c310365020d850755232fe7303529701b1169656",
+    "read_only_worktree_mount": true,
+    "same_inode_as_worktree": true,
+    "runtime_source_substitution": false,
+    "preexisting_synthetic_profile": "seed_profile, read_seeded_profile, wait_packaged_page",
+    "seeded_profile_retained_after_close": true,
+    "app_sha256": "23bafcf9c66ac3232be92a0e6405323aabefa77767456823ab79e8286fd504fb",
+    "webview_url": "tauri://localhost",
+    "wry": "0.55.1",
+    "server_package": "0.1.dev2790+g1b7026820.d20261231",
+    "scope_count": 52,
+    "pages": [
+      50,
+      2
+    ],
+    "title_query": "installed",
+    "query_field": "title",
+    "same_title_matches": 2,
+    "target_page": 2,
+    "remember_posts": 1,
+    "write_matched_selected_id": true,
+    "note_hits_before": {
+      "target": 0,
+      "same_title_sibling": 0,
+      "default": 0
+    },
+    "note_hits_after": {
+      "target": 1,
+      "same_title_sibling": 0,
+      "default": 0
+    },
+    "independent_exact_content_matches": true,
+    "independent_existing_note_retained": true,
+    "save_text_observed": "已保存 1 条记忆到当前空间",
+    "workflow_checks": {
+      "connectionAndExactScope": true,
+      "saveSearchExactRead": true,
+      "independentServerRead": true,
+      "clipboardContentPasteBack": true
+    },
+    "isolated_clipboard": true,
+    "injected_http_statuses": false,
+    "package_installation_tested": false,
+    "head": "5cad197783699a3e41117910c9a493d95dad2779",
+    "executed_as_committed": true,
+    "imported_via": "installed_linux_ui.exercise_memory",
+    "workflow_invocations": "two clean environments, one before and one after commit, identical file bytes",
+    "observations": "per run",
+    "profile_check": "wait_packaged_page passed",
+    "saved_profile_before_and_after": true
+  },
+  "operating_system_package_installed": false,
+  "GNOME_qualification": false,
+  "main_run": {
+    "head": "cc9374cca9e571034dc917e168c767e0a44cec80",
+    "accessible_spaces": 58,
+    "pages": [
+      50,
+      8
+    ],
+    "same_name": "Release Assistant",
+    "query": "ase Ass",
+    "query_field": "title",
+    "matches": 2,
+    "target_page": 2,
+    "target_note": "Friday",
+    "focus_returned": true,
+    "distinct_unfiltered": 58,
+    "distinct_atlas": 52,
+    "pagination_kept_manual_id": true,
+    "first_appended_highlight": true,
+    "clear_kept_id": true,
+    "empty": true,
+    "old_http_ignored": true,
+    "keyboard_retry_after_controlled_500": true,
+    "escape_recovery": "old row hidden; Retry read restored Wednesday space after controlled network loss",
+    "desktop_writes": 0
+  },
+  "other_runs": {
+    "head": "cc9374cca9e571034dc917e168c767e0a44cec80",
+    "language": "zh",
+    "two_distinct_servers": true,
+    "last_page_contains_only_active": true,
+    "last_page_unique_count": 51,
+    "simulated_invalid_cursor": "restarted with no cursor",
+    "simulated_list_403": "exact read succeeded",
+    "late_previous_server_http_ignored": true,
+    "simulated_discovery_omission": "list_scopes",
+    "list_calls_while_unavailable": 0,
+    "real_exact_id_selection": true
+  },
+  "binary_source_commit": "cc9374cca9e571034dc917e168c767e0a44cec80",
+  "workflow_provenance": {
+    "commit": "5cad197783699a3e41117910c9a493d95dad2779",
+    "parent": "cc9374cca9e571034dc917e168c767e0a44cec80",
+    "changed_file": "desktop/tests/installed_linux_workflow.py",
+    "insertions": 1,
+    "deletions": 1,
+    "parent_blob": "a60669babdbf2944dd504ed28e1baed4e2cacebd",
+    "parent_sha256": "e639032e30b77dfcec8069990a8454e0c2d20dc7928c4932ee929717dc07db4a",
+    "committed_blob": "c310365020d850755232fe7303529701b1169656",
+    "committed_sha256": "758a88a6e91847fb14401e6d82c13e278f854c4951b7d93f9651a9c86802b068",
+    "trial_copy_sha256": "758a88a6e91847fb14401e6d82c13e278f854c4951b7d93f9651a9c86802b068",
+    "trial_copy_loaded_in_final_run": false,
+    "same_trees_in_parent_and_commit": {
+      "desktop/ui": "577ffc8bf0408788e467b8343bc0f94766c4475c",
+      "desktop/src-tauri": "b587c4432a60d905dca713c6eb5b76f5ad1c957d",
+      "src": "58d01097ae4cb662440f0917942e562faf8f28a3"
+    }
+  },
+  "local_checks": {
+    "tests/test_desktop_linux_installed.py": {
+      "passed": 39
+    },
+    "ruff_check": true,
+    "ruff_format": true,
+    "git_diff_check": true,
+    "ci_paths_check": true,
+    "prek_run_all": true
+  },
+  "scenario_scope": {
+    "separate_workflow": "Checked-in workflow at the current commit with 52 spaces and a single explicit save, no fault injection.",
+    "main_run": "Earlier read-only picker run with 58 spaces at the parent commit.",
+    "other_runs": "Earlier supplementary checks at the parent commit, including controlled faults."
+  }
+}
