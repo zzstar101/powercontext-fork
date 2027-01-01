@@ -1,6 +1,6 @@
 # Repeating the live Pi check
 
-Use PR head `310180a82` with the locked Python and Pi dependencies, Node 22.19.0, Pi 0.82.1, a local llama.cpp b13852 binary and [Qwen3.5-4B-Q4_K_M GGUF weights](https://huggingface.co/unsloth/Qwen3.5-4B-GGUF/blob/e87f176479d0855a907a41277aca2f8ee7a09523/Qwen3.5-4B-Q4_K_M.gguf). Allocate private loopback ports, a blank workspace, an empty home, separate Pi agent and session directories and a fresh file-backed SQLite database. Use test-only authentication. Keep all prompts synthetic.
+Use PR head `196501ddc` with the locked Python and Pi dependencies, Node 22.19.0, Pi 0.82.1, a local llama.cpp b13852 binary and [Qwen3.5-4B-Q4_K_M GGUF weights](https://huggingface.co/unsloth/Qwen3.5-4B-GGUF/blob/e87f176479d0855a907a41277aca2f8ee7a09523/Qwen3.5-4B-Q4_K_M.gguf). Allocate private loopback ports, a blank workspace, an empty home, separate Pi agent and session directories and a fresh file-backed SQLite database. Use test-only authentication. Keep all prompts synthetic.
 
 ## Local provider
 

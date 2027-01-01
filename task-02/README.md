@@ -1,19 +1,19 @@
-# Live Pi verification at [310180a82](https://github.com/zzstar101/powercontext-fork/commit/310180a82c7cd9837104946d11d1baafee1052b3)
+# Pi capture and recall at [196501ddc](https://github.com/zzstar101/powercontext-fork/commit/196501ddc847f495fcd3d2afb0eb806a60949e9a)
 
-**Passed.** Pi 0.82.1 (Node 22.19.0) ran the PR extension via RPC against an authenticated PowerContext Server and fresh SQLite database. Both Pi and Server generation used local Qwen3.5-4B-Q4_K_M on llama.cpp b13852. No model fixtures were used.
+Pi 0.82.1 and Node 22.19.0 ran the extension over RPC with an authenticated PowerContext Server and a fresh SQLite database. Both Pi and the Server used the local Qwen3.5-4B-Q4_K_M model on llama.cpp b13852. All prompts were synthetic.
 
 | Turn | Capture | Pi tokens in / out | llama.cpp output delta | Recall | Source POST |
-|---|---|---:|---:|---|---|
-| A | Enabled | 1,228 / 2 | 2 | Empty | 202, position 1 |
-| B | Paused | 1,434 / 10 | 10 | Ready, 638 bytes | None |
-| C | Resumed | 1,469 / 2 | 2 | Ready, 638 bytes | 202, position 2 |
+| --- | --- | ---: | ---: | --- | --- |
+| A | Enabled | 1,237 / 2 | 2 | Empty | 202, position 1 |
+| B | Paused | 1,444 / 10 | 10 | Ready, 638 bytes | None |
+| C | Resumed | 1,479 / 2 | 2 | Ready, 638 bytes | 202, position 2 |
 
-Each turn produced one HTTP 200 stream, nonempty text, a normal stop and zero tool calls. Pi usage matched llama.cpp evaluation logs and `/metrics` deltas. Nine local evaluations generated 445 tokens in total, split across the three turns (14), a fresh recall check (10), four Memory calls (419) and startup readiness (2).
+Each turn produced an HTTP 200 stream and nonempty text. Pi stopped normally and made no tool calls. The local server counted 9 evaluations and 435 generated tokens. These include 14 tokens for the three Pi turns, 10 for a fresh recall check, 409 for memory processing and 2 for the startup probe.
 
-- **Capture.** Pi history and `/v1/context/prepare` showed A, B, C. Exactly two `POST /v1/sources/content` requests arrived. The Scope listing after Pi exited and a read-only check of all `pc_sources` rows after Server shutdown showed A and C once each, from turns 1 and 3. No B, commands or backfill appeared.
-- **Recall.** B's prepared context matched Pi's outgoing system-message suffix by byte count and SHA-256. B returned A's random label exactly. Repeating B alone in a fresh Pi home with global capture disabled returned the same label, with zero Source writes or flushes.
-- **Controls.** Repeated pause/resume, invalid arguments, paused search and offline status passed. New sessions started enabled. Switching back restored the pause. Restarting Pi cleared it.
+- Pi history and context preparation included all three turns. Exactly two Source submissions arrived. The public API after Pi exited and a read-only query after Server shutdown both returned A once and C once, with turn IDs 1 and 3. B did not appear after resume.
+- The prepared context on B matched the system message suffix sent to the provider, by length and digest. B returned A’s random label. Repeating B as the first prompt in a fresh Pi home with global capture disabled returned the same label, with zero Source writes or flushes.
+- Repeating pause and resume, invalid arguments, paused search and offline status behaved as documented. The plugin started enabled in a new session, restored the pause when switching back and cleared it on process restart.
 
-**Timing.** Memory processing for A and C exceeded Pi's one-second flush budget. The Server finished in 272 s and 269 s respectively. Scope-only retries after B and at session switch each processed zero Sources.
+Memory processing for A and C exceeded Pi’s one-second flush budget. The Server finished in 178.9 s and 194.0 s respectively. The retries after B and on session switch processed zero Sources.
 
-The check used serialized synthetic RPC requests. The Gateway and interactive UI were outside its scope. See [reproduction steps](reproduction.md) for the model setup and controls.
+This run used serialized RPC. The [reproduction steps](reproduction.md) give the local settings and checks. Multiple-extension tests, Gateway checks and interactive UI behavior are outside this live-model run.
