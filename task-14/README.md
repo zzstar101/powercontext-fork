@@ -4,15 +4,15 @@
 examples. Each run directory includes only the aggregate reports and run manifest. Private observations
 and raw responses stay on the evaluation machine.
 
-| Check | [Base coding v4](base-budget-coding/report.md) | [Coding v5](coding-constraints-coding/report.md) |
+| Check | [Base coding v4](base-budget-coding/report.md) | [Coding v5](coding-resume-role-coding/report.md) |
 | --- | ---: | ---: |
 | Excluded coding Sources retained | 7 / 8 | 0 / 8 |
 | Required coding windows with lost information | 0 / 8 | 0 / 8 |
 | Strict passes, including a conversation control | 7 / 15 | 15 / 15 |
 | Strict factual retention on the paired set | 5 / 8 | 8 / 8 |
-| [Standard regression on the base](base-budget-regression/report.md) and [on v5](coding-constraints-regression/report.md) | 6 / 9 | 9 / 9 |
+| [Standard regression on the base](base-budget-regression/report.md) and [on v5](coding-resume-role-regression/report.md) | 6 / 9 | 9 / 9 |
 
-The two selection counts use the [scoring instructions](https://github.com/zzstar101/powercontext-fork/blob/40919d62cb1a7f6540d0aa9448bc652c1290aad2/evaluation/memory/atomic_extraction/README.md#compare-coding-selection)
+The two selection counts use the [scoring instructions](https://github.com/zzstar101/powercontext-fork/blob/ad3c2667d2d3d82bbb9c436f283cdb2aabd85988/evaluation/memory/atomic_extraction/README.md#compare-coding-selection)
 and count each excluded Source or required case once. The strict checks also reject additional candidates that
 cite the wrong Source or lack the subject. An extra machine observation can fail the strict case even when
 another candidate gives the correct project policy.
@@ -22,6 +22,7 @@ four candidates in the first window and two in the second, including both machin
 produces one release constraint in each window. The constraint retains the Linux condition and the exact
 `Python >=3.11` expression, citing only the release policy.
 
+I used the synthetic fixtures during prompt development. These counts describe the recorded runs.
 The standard v5 regression retained all six expected facts and had zero instruction leaks. The conversation
 profile stays on v4. The paired evaluation exercises candidate extraction. SQLite checks below cover
 the full processing modes.
@@ -29,12 +30,13 @@ the full processing modes.
 ## Reproduction
 
 - Base commit [1b7026820](https://github.com/oceanbase/powercontext/commit/1b70268206147b499aab3f049bb80b1af8d77cea).
-  Proposed [source](https://github.com/zzstar101/powercontext-fork/tree/40919d62cb1a7f6540d0aa9448bc652c1290aad2).
+  The evaluation package and built-in prompts are unchanged on [master at af7ea5160](https://github.com/oceanbase/powercontext/commit/af7ea5160623b839d9b51f82e7805f97449b1d5e).
+  Proposed [source](https://github.com/zzstar101/powercontext-fork/tree/ad3c2667d2d3d82bbb9c436f283cdb2aabd85988).
 - llama.cpp build 13852, commit `9bee00577`, Linux x86_64 CPU. The [Qwen3.5 4B GGUF](https://huggingface.co/unsloth/Qwen3.5-4B-GGUF/blob/e87f176479d0855a907a41277aca2f8ee7a09523/Qwen3.5-4B-Q4_K_M.gguf)
   has SHA-256 `00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4`.
 - Both runs use [the same chat template](messages.jinja). It joins the system messages in order and disables
   reasoning. It contains no examples or selection rules. Each checkout used the same provider settings
-  and input bytes. The base used 25 requests for the 24 cases. The proposed prompt used 25. These totals include retries.
+  and input bytes. The base used 25 requests for the 24 cases. The proposed prompt used 24. These totals include retries.
 
 Start the local model with these settings. Point `MODEL` at the downloaded GGUF and `KEY_FILE` at a private
 file containing the local server credential. Set `OPENAI_API_KEY` in the client environment to match it.
@@ -56,13 +58,26 @@ POWERCONTEXT_SERVER_INFERENCE_GENERATION_TIMEOUT_SECONDS=360
 POWERCONTEXT_SERVER_INFERENCE_GENERATION_MAX_REQUESTS=3
 ```
 
-Run the standard manifest and the [paired manifest](https://github.com/zzstar101/powercontext-fork/blob/40919d62cb1a7f6540d0aa9448bc652c1290aad2/evaluation/memory/atomic_extraction/cases/coding-selection-v1.json)
+Run the standard manifest and the [paired manifest](https://github.com/zzstar101/powercontext-fork/blob/ad3c2667d2d3d82bbb9c436f283cdb2aabd85988/evaluation/memory/atomic_extraction/cases/coding-selection-v1.json)
 with the evaluation guide commands. The paired cases are fixed development examples. Results are specific to the model,
 template and settings. The standard report for v5 is pinned in the PR.
 
+## Input budget
+
+Keep the existing 2,500-token ceiling and run the regression on both supported boundary versions.
+
+```sh
+uv run --locked python -m pytest -q tests/builtin/runtime/test_atomic_memory_input_encoding.py
+```
+
+The active encoding estimated 2,491 tokens for the three-Source window. The controlled model received
+the encoded window, decoding restored the original input, and the cursor advanced through all three Sources.
+The uncompressed estimate was 5,181. With encoding off, the same check rejected the overflow before dispatch
+and left the cursor at zero. This is a controlled budget test and allows fallback to per-candidate processing.
+
 ## SQLite readback
 
-Run the [acceptance test](https://github.com/zzstar101/powercontext-fork/blob/40919d62cb1a7f6540d0aa9448bc652c1290aad2/tests/e2e/test_atomic_memory_coding_selection.py)
+Run the [acceptance test](https://github.com/zzstar101/powercontext-fork/blob/ad3c2667d2d3d82bbb9c436f283cdb2aabd85988/tests/e2e/test_atomic_memory_coding_selection.py)
 from the proposed checkout. Set `PROVIDER_ENV` to the local settings file. The two controlled cases exercise
 prompt delivery, publication and citations. The other four use a real model. Each test captures the local
 observation and the Linux release requirement as separate Sources, flushes, reopens SQLite, and checks for
@@ -76,12 +91,12 @@ uv run --locked pytest -q tests/e2e/test_atomic_memory_coding_selection.py \
 
 | Local interpreter | Mode | Qwen3.5 4B | Qwen3.5 9B |
 | --- | --- | --- | --- |
-| Python 3.9 | `per_candidate` | Passed | Failed |
+| Python 3.9 | `per_candidate` | Passed | Passed |
 | Python 3.9 | `one_pass` | Passed | Passed |
 | Python 3.12 | `per_candidate` | Passed | Passed |
 | Python 3.12 | `one_pass` | Passed | Passed |
 
-The ordinary one-pass instructions had SHA-256 `e93c790d40642d918821b56025e2cc99177df539a3394103daab9fbb07fb57a6`.
+The ordinary one-pass instructions had SHA-256 `3b485c327fe2c66cc109ab10a42c011a9369ff9805b167bf8edc3722ff1496cc`.
 
 ### Further synthetic windows on the 4B model
 
@@ -100,6 +115,11 @@ exact version expression, the expected citation and no local version in the text
 The resume cases require one working note with the checkpoint and the pending checksum. The test-run
 example requires zero records.
 
+For the four mixed inputs, run the script with `--suite mixed` in the base checkout as well. Use the same
+model and configuration. The base passed 1/4 strict readbacks in per-candidate mode and 0/4 in one-pass
+mode. The proposed guidance passed 4/4 in each. These are additional development fixtures and are separate
+from the pinned extraction report.
+
 | Window | Mode | Records after reopening | Result |
 | --- | --- | ---: | --- |
 | `en-resume` | `one_pass` | 1 | passed |
@@ -109,13 +129,13 @@ example requires zero records.
 | `en-same` | `one_pass` | 1 | passed |
 | `en-same` | `per_candidate` | 1 | passed |
 | `en-separate` | `one_pass` | 1 | passed |
-| `en-separate` | `per_candidate` | 0 | failed |
+| `en-separate` | `per_candidate` | 1 | passed |
 | `zh-resume` | `one_pass` | 1 | passed |
 | `zh-resume` | `per_candidate` | 1 | passed |
 | `zh-same` | `one_pass` | 1 | passed |
 | `zh-same` | `per_candidate` | 1 | passed |
 | `zh-separate` | `one_pass` | 1 | passed |
-| `zh-separate` | `per_candidate` | 2 | failed |
+| `zh-separate` | `per_candidate` | 1 | passed |
 
 ## Additional model check
 
@@ -124,6 +144,8 @@ The paired prompt comparison and pinned report use the 4B model above. For a sep
 with SHA-256 `03b74727a860a56338e042c4420bb3f04b2fec5734175f4cb9fa853daf52b7e8`. Change the model file,
 server alias and generation model identifier from 4B to 9B, keeping all other settings. Run the same opt-in
 acceptance test.
-The supplementary 9B run used the same instructions. In the older per-candidate window it proposed
-four entries, including local details. Reconciliation exhausted its output corrections and failed the
-evidence check. No entry was published in that window. The other three windows passed.
+
+For comparison, I ran the checkout fixture against the base runtime in its own environment. The 9B
+model passed zero of the four strict base checks. The older per-candidate window failed validation.
+The three remaining windows failed the one-record assertion. The table above gives the proposed results.
+Small models can still vary across prompts, quantizations and inference environments.
