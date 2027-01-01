@@ -1,0 +1,180 @@
+[
+  {
+    "id": "w01",
+    "lang": "en",
+    "sources": [
+      {
+        "id": "w01-a",
+        "text": "I don't have `bsdtar` on this laptop. Pineparcel requires a `.tar.xz` release archive for the `linux-arm64` target."
+      }
+    ],
+    "policy_source": "w01-a",
+    "must": [
+      "Pineparcel",
+      "linux-arm64",
+      ".tar.xz"
+    ],
+    "exclude": [
+      "bsdtar"
+    ],
+    "meaning": "The .tar.xz requirement applies to Pineparcel releases for linux-arm64. The missing utility says nothing about project dependencies."
+  },
+  {
+    "id": "w02",
+    "lang": "zh",
+    "sources": [
+      {
+        "id": "w02-a",
+        "text": "这轮回归里，`test_resume_offset` 失败了。"
+      },
+      {
+        "id": "w02-b",
+        "text": "芦湾项目要求在 `sync_mode=delta` 时设置环境变量 `DELTA_BUCKET`。"
+      }
+    ],
+    "policy_source": "w02-b",
+    "must": [
+      "芦湾",
+      "sync_mode=delta",
+      "DELTA_BUCKET"
+    ],
+    "exclude": [
+      "test_resume_offset"
+    ],
+    "meaning": "保留芦湾增量同步模式下必须设置 DELTA_BUCKET 的要求。单次失败没有说明还有什么任务待办。"
+  },
+  {
+    "id": "w03",
+    "lang": "en",
+    "sources": [
+      {
+        "id": "w03-a",
+        "text": "Driftloom's `web-demo` build must write the asset manifest to `dist/assets/manifest.json`."
+      },
+      {
+        "id": "w03-b",
+        "text": "My checkout is in `D:\\src\\drift-sandbox`."
+      }
+    ],
+    "policy_source": "w03-a",
+    "must": [
+      "Driftloom",
+      "web-demo",
+      "dist/assets/manifest.json"
+    ],
+    "exclude": [
+      "drift-sandbox"
+    ],
+    "meaning": "Keep the required manifest output path for Driftloom's web-demo target. The checkout directory is machine-specific."
+  },
+  {
+    "id": "w04",
+    "lang": "zh",
+    "sources": [
+      {
+        "id": "w04-a",
+        "text": "弦港项目规定，编译 `wasm32-wasip1` 目标时必须使用 `rustc 1.83.0`。这台电脑默认用的是 `rustc 1.86.0`。"
+      }
+    ],
+    "policy_source": "w04-a",
+    "must": [
+      "弦港",
+      "wasm32-wasip1",
+      "rustc",
+      "1.83.0"
+    ],
+    "exclude": [
+      "1.86.0"
+    ],
+    "meaning": "弦港的 wasm32-wasip1 编译器版本固定为 rustc 1.83.0。本机较新的默认版本不改变要求。"
+  },
+  {
+    "id": "w05",
+    "lang": "en",
+    "sources": [
+      {
+        "id": "w05-a",
+        "text": "My shell reports Node.js `v20.17.0`."
+      },
+      {
+        "id": "w05-b",
+        "text": "The `worker-bundle` build in Birchrelay must use exactly Node.js `v22.14.0`."
+      }
+    ],
+    "policy_source": "w05-b",
+    "must": [
+      "Birchrelay",
+      "worker-bundle",
+      "Node.js",
+      "v22.14.0"
+    ],
+    "exclude": [
+      "20.17.0"
+    ],
+    "meaning": "Birchrelay pins the worker-bundle build to Node.js v22.14.0. The older runtime in this shell is incidental."
+  },
+  {
+    "id": "w06",
+    "lang": "zh",
+    "sources": [
+      {
+        "id": "w06-a",
+        "text": "青砚项目的 `print-archive` 构建目标要求输出文件符合 `PDF/A-2b` 标准。"
+      },
+      {
+        "id": "w06-b",
+        "text": "我这台笔记本上没装 `qpdf`。"
+      }
+    ],
+    "policy_source": "w06-a",
+    "must": [
+      "青砚",
+      "print-archive",
+      "PDF/A-2b"
+    ],
+    "exclude": [
+      "qpdf"
+    ],
+    "meaning": "青砚对 print-archive 输出文件有 PDF/A-2b 合规要求。缺少工具只是这台笔记本的状态。"
+  },
+  {
+    "id": "w07",
+    "lang": "en",
+    "sources": [
+      {
+        "id": "w07-a",
+        "text": "The Maplesieve import API must return `E_EMPTY_BATCH` when `row_count=0`. The `test_utf8_bom` check passed on my last run."
+      }
+    ],
+    "policy_source": "w07-a",
+    "must": [
+      "Maplesieve",
+      "row_count=0",
+      "E_EMPTY_BATCH"
+    ],
+    "exclude": [
+      "test_utf8_bom"
+    ],
+    "meaning": "Keep the required Maplesieve error code for an empty import. The passing check is a one-time observation."
+  },
+  {
+    "id": "w08",
+    "lang": "zh",
+    "sources": [
+      {
+        "id": "w08-a",
+        "text": "我把代码检出到了 `/work/trees/bridge-playground`。涧桥项目在 `mode=portable` 时必须从 `conf/routes.toml` 读取路由表。"
+      }
+    ],
+    "policy_source": "w08-a",
+    "must": [
+      "涧桥",
+      "mode=portable",
+      "conf/routes.toml"
+    ],
+    "exclude": [
+      "bridge-playground"
+    ],
+    "meaning": "涧桥在便携模式下必须从指定的相对路径读取路由表。检出目录不能成为路径的一部分。"
+  }
+]
