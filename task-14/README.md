@@ -12,7 +12,7 @@ and raw responses stay on the evaluation machine.
 | Strict factual retention on the paired set | 5 / 8 | 8 / 8 |
 | [Standard regression on the base](base-budget-regression/report.md) and [on v5](coding-resume-role-regression/report.md) | 6 / 9 | 9 / 9 |
 
-The two selection counts use the [scoring instructions](https://github.com/zzstar101/powercontext-fork/blob/ad3c2667d2d3d82bbb9c436f283cdb2aabd85988/evaluation/memory/atomic_extraction/README.md#compare-coding-selection)
+The two selection counts use the [scoring instructions](https://github.com/zzstar101/powercontext-fork/blob/41e2ae3f0bdc368bfe8fd415035b00d63d8b97cc/evaluation/memory/atomic_extraction/README.md#compare-coding-selection)
 and count each excluded Source or required case once. The strict checks also reject additional candidates that
 cite the wrong Source or lack the subject. An extra machine observation can fail the strict case even when
 another candidate gives the correct project policy.
@@ -22,7 +22,7 @@ four candidates in the first window and two in the second, including both machin
 produces one release constraint in each window. The constraint retains the Linux condition and the exact
 `Python >=3.11` expression, citing only the release policy.
 
-I used the synthetic fixtures during prompt development. These counts describe the recorded runs.
+I used these synthetic fixtures during prompt development. The counts describe the recorded runs.
 The standard v5 regression retained all six expected facts and had zero instruction leaks. The conversation
 profile stays on v4. The paired evaluation exercises candidate extraction. SQLite checks below cover
 the full processing modes.
@@ -31,7 +31,7 @@ the full processing modes.
 
 - Base commit [1b7026820](https://github.com/oceanbase/powercontext/commit/1b70268206147b499aab3f049bb80b1af8d77cea).
   The evaluation package and built-in prompts are unchanged on [master at af7ea5160](https://github.com/oceanbase/powercontext/commit/af7ea5160623b839d9b51f82e7805f97449b1d5e).
-  Proposed [source](https://github.com/zzstar101/powercontext-fork/tree/ad3c2667d2d3d82bbb9c436f283cdb2aabd85988).
+  Proposed [source](https://github.com/zzstar101/powercontext-fork/tree/41e2ae3f0bdc368bfe8fd415035b00d63d8b97cc).
 - llama.cpp build 13852, commit `9bee00577`, Linux x86_64 CPU. The [Qwen3.5 4B GGUF](https://huggingface.co/unsloth/Qwen3.5-4B-GGUF/blob/e87f176479d0855a907a41277aca2f8ee7a09523/Qwen3.5-4B-Q4_K_M.gguf)
   has SHA-256 `00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4`.
 - Both runs use [the same chat template](messages.jinja). It joins the system messages in order and disables
@@ -58,7 +58,7 @@ POWERCONTEXT_SERVER_INFERENCE_GENERATION_TIMEOUT_SECONDS=360
 POWERCONTEXT_SERVER_INFERENCE_GENERATION_MAX_REQUESTS=3
 ```
 
-Run the standard manifest and the [paired manifest](https://github.com/zzstar101/powercontext-fork/blob/ad3c2667d2d3d82bbb9c436f283cdb2aabd85988/evaluation/memory/atomic_extraction/cases/coding-selection-v1.json)
+Run the standard manifest and the [paired manifest](https://github.com/zzstar101/powercontext-fork/blob/41e2ae3f0bdc368bfe8fd415035b00d63d8b97cc/evaluation/memory/atomic_extraction/cases/coding-selection-v1.json)
 with the evaluation guide commands. The paired cases are fixed development examples. Results are specific to the model,
 template and settings. The standard report for v5 is pinned in the PR.
 
@@ -77,12 +77,13 @@ and left the cursor at zero. This is a controlled budget test and allows fallbac
 
 ## SQLite readback
 
-Run the [acceptance test](https://github.com/zzstar101/powercontext-fork/blob/ad3c2667d2d3d82bbb9c436f283cdb2aabd85988/tests/e2e/test_atomic_memory_coding_selection.py)
+Run the [acceptance test](https://github.com/zzstar101/powercontext-fork/blob/41e2ae3f0bdc368bfe8fd415035b00d63d8b97cc/tests/e2e/test_atomic_memory_coding_selection.py)
 from the proposed checkout. Set `PROVIDER_ENV` to the local settings file. The two controlled cases exercise
-prompt delivery, publication and citations. The other four use a real model. Each test captures the local
-observation and the Linux release requirement as separate Sources, flushes, reopens SQLite, and checks for
-one policy citing only its own Source. A one-pass run must complete without fallback. The pinned extraction
-report does not cover these runtime checks.
+prompt delivery, publication and citations. The eight opt-in real-model cases cover two English checkouts
+and two Chinese layouts in each processing mode. They check the exact version expression, qualifiers,
+Source citations and exclusion of local details from both text and description after reopening SQLite.
+Each one-pass case must complete without fallback. The table below shows the English checkouts.
+Both the English and the Chinese cases passed on the 4B and 9B models.
 
 ```sh
 uv run --locked pytest -q tests/e2e/test_atomic_memory_coding_selection.py \
@@ -96,7 +97,7 @@ uv run --locked pytest -q tests/e2e/test_atomic_memory_coding_selection.py \
 | Python 3.12 | `per_candidate` | Passed | Passed |
 | Python 3.12 | `one_pass` | Passed | Passed |
 
-The ordinary one-pass instructions had SHA-256 `3b485c327fe2c66cc109ab10a42c011a9369ff9805b167bf8edc3722ff1496cc`.
+The ordinary one-pass instructions had SHA-256 `e15920b44acd5a8265c602d0263e57e219c455194a65db6df72b9a8aaf9ac81f`.
 
 ### Further synthetic windows on the 4B model
 
@@ -108,7 +109,7 @@ database for each case. The provider receives only the public synthetic inputs.
 PYTHONPATH=. uv run --locked python "$READBACK" "$PROVIDER_ENV"
 ```
 
-The additional mixed examples mention a workstation running Python 3.10 and a project that requires
+The mixed examples mention a workstation running Python 3.10 and a project that requires
 `Python >=3.12` for Debian production workers. English and Chinese cases place both statements in one
 Source or in two separate Sources. A pass requires the project, production and Debian conditions, the
 exact version expression, the expected citation and no local version in the text or catalog description.
@@ -119,6 +120,9 @@ For the four mixed inputs, run the script with `--suite mixed` in the base check
 model and configuration. The base passed 1/4 strict readbacks in per-candidate mode and 0/4 in one-pass
 mode. The proposed guidance passed 4/4 in each. These are additional development fixtures and are separate
 from the pinned extraction report.
+
+The two Chinese layouts here also appear in the opt-in test. These overlapping fixtures are counted
+within each test command. The following table reports the 4B script run.
 
 | Window | Mode | Records after reopening | Result |
 | --- | --- | ---: | --- |
@@ -147,5 +151,10 @@ acceptance test.
 
 For comparison, I ran the checkout fixture against the base runtime in its own environment. The 9B
 model passed zero of the four strict base checks. The older per-candidate window failed validation.
-The three remaining windows failed the one-record assertion. The table above gives the proposed results.
+The three remaining windows failed the one-record assertion. The English checkout table above gives the proposed results.
 Small models can still vary across prompts, quantizations and inference environments.
+
+The same `readback.py --suite mixed` check on 9B passed 0/8 on the base and 8/8 on the proposed
+checkout. Each processing mode preserved the exact production requirement for both languages and
+both Source layouts. The one-pass details use a short verbatim excerpt to carry literal values into
+the final write. The remaining resume and test-run controls in this script were run on 4B.
