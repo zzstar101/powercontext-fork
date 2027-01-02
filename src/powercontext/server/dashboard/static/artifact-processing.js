@@ -103,7 +103,7 @@ limitations under the License.
         if (fresh) progress.positions = {cursor: BigInt(cursor), head: BigInt(head)};
         render();
       },
-      hideForHistory() {
+      suspend() {
         fresh = false;
         render(null);
       },
@@ -209,7 +209,8 @@ limitations under the License.
       const scopeChanged = url.searchParams.has('scope') && scope !== root.dataset.scope;
       if (url.pathname !== location.pathname || scopeChanged || (family && family !== root.dataset.family)) {
         state.suspended = true;
-        state.batch?.clear();
+        // Keep the cutoff until the swap commits. A failed navigation can resume this panel.
+        state.batch?.suspend();
         root.querySelector('[data-processing-refresh]').disabled = true;
         const navigation = event.detail.xhr;
         state.navigation = navigation;
@@ -229,6 +230,7 @@ limitations under the License.
       if (!root.isConnected || !state.suspended || state.navigation !== xhr) continue;
       state.navigation = null;
       state.suspended = false;
+      if (deniedStatuses.includes(xhr.status)) state.batch?.clear();
       void load(root, state);
     }
   });
@@ -249,7 +251,7 @@ limitations under the License.
       state.controller?.abort();
       clearTimeout(state.timer);
       void closeDrawer(root);
-      state.batch?.hideForHistory();
+      state.batch?.suspend();
       root.querySelector('[data-processing-result]')?.replaceChildren();
     }
   });

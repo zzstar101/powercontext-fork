@@ -153,6 +153,59 @@ def test_selecting_another_memory_keeps_the_original_target(page, dashboard):
     playwright.expect(positions).to_have_count(0)
 
 
+def test_failed_navigation_resumes_the_original_batch(page, dashboard):
+    scope = create_scope(dashboard, "Imported conversations")["scope_id"]
+    other = create_scope(dashboard, "Other project")["scope_id"]
+    _positions(dashboard, scope, 40, range(60))
+    page.goto(f"http://testserver/dashboard/notes?scope={scope}&lang=en")
+    panel = page.locator("[data-artifact-processing]")
+    positions = panel.get_by_role("definition")
+    panel.get_by_role("button", name="Track up to here").click()
+    playwright.expect(positions).to_have_text(["40", "60", "60"])
+
+    _positions(dashboard, scope, 50, range(60, 70))
+    page.route("**/dashboard/notes?*", lambda route: route.abort("failed"), times=1)
+    page.locator(".scope-picker .ts-control").click()
+    page.locator(".scope-picker .dropdown-input").fill("Other project")
+    page.locator(f'.scope-picker .option[data-value="{other}"]').click()
+    playwright.expect(page.locator("[data-scope-switch-error]")).to_be_visible()
+    playwright.expect(page.locator("#scope")).to_have_value(scope)
+    playwright.expect(positions).to_have_text(["50", "60", "70"])
+    playwright.expect(panel.get_by_text("Batch pending.")).to_be_visible()
+
+    _positions(dashboard, scope, 60, [])
+    page.route("**/dashboard/topics?*", lambda route: route.fulfill(status=204), times=1)
+    topics = page.locator(".navbar-nav").get_by_role("link", name="Topic Memory", exact=True)
+    topics.click()
+    playwright.expect(positions).to_have_text(["60", "60", "70"])
+    playwright.expect(panel.get_by_text("Batch complete.")).to_be_visible()
+    playwright.expect(panel.get_by_text("Newer inputs have arrived.")).to_be_visible()
+
+    topics.click()
+    playwright.expect(panel).to_have_attribute("data-family", "topic-memory")
+    page.locator(".navbar-nav").get_by_role("link", name="Memories", exact=True).click()
+    playwright.expect(panel.get_by_role("button", name="Track up to here")).to_be_enabled()
+    playwright.expect(positions).to_have_count(0)
+
+
+def test_denied_navigation_clears_the_batch_even_if_the_status_read_fails(page, dashboard):
+    scope = create_scope(dashboard, "Expired session")["scope_id"]
+    page.goto(f"http://testserver/dashboard/notes?scope={scope}&lang=en")
+    panel = page.locator("[data-artifact-processing]")
+    track = panel.get_by_role("button", name="Track up to here")
+    track.click()
+    playwright.expect(panel.get_by_text("Batch complete.")).to_be_visible()
+
+    # A plain 401 leaves the current workspace in place.
+    page.route("**/dashboard/topics?*", lambda route: route.fulfill(status=401), times=1)
+    page.route("**/dashboard/artifact-processing-status?*", lambda route: route.abort("failed"), times=1)
+    page.locator(".navbar-nav").get_by_role("link", name="Topic Memory", exact=True).click()
+    playwright.expect(panel).to_contain_text("Processing status is unavailable.")
+    playwright.expect(panel.get_by_role("definition")).to_have_count(0)
+    panel.get_by_role("button", name="Refresh status").click()
+    playwright.expect(track).to_be_enabled()
+
+
 def test_leaving_memories_via_browser_history_forgets_the_target(page, dashboard):
     scope = create_scope(dashboard, "History navigation")["scope_id"]
     page.goto(f"http://testserver/dashboard/topics?scope={scope}&lang=en")
