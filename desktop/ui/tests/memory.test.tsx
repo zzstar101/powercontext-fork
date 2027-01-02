@@ -1493,6 +1493,52 @@ test("retries the visible search by keyboard, once per attempt, through a second
   expect(screen.queryByRole("status")).toBeNull();
 });
 
+test("keeps search retry available while authentication is temporarily unavailable", async () => {
+  vi.mocked(invoke)
+    .mockRejectedValueOnce({ code: "timeout" })
+    .mockRejectedValueOnce({ code: "authentication_unavailable" })
+    .mockResolvedValueOnce({ hits: [releaseHit] });
+  const { user, input } = await searchForRelease();
+  await user.click(screen.getByRole("button", { name: "Retry" }));
+  expect((await screen.findByRole("alert")).textContent).toContain(
+    "Authentication is temporarily unavailable.",
+  );
+  expect(input).toHaveProperty("value", " release ");
+  await user.click(screen.getByRole("button", { name: "Retry" }));
+  expect(
+    await screen.findByRole("button", { name: releaseHit.text }),
+  ).toBeTruthy();
+  expect(invoke).toHaveBeenLastCalledWith("search_memory", {
+    generation: 1,
+    query: "release",
+  });
+});
+
+test("keeps the exact revision selected while authentication is temporarily unavailable", async () => {
+  vi.mocked(invoke)
+    .mockResolvedValueOnce({ hits: [releaseHit] })
+    .mockRejectedValueOnce({ code: "timeout" })
+    .mockRejectedValueOnce({ code: "authentication_unavailable" })
+    .mockResolvedValueOnce({
+      artifact: releaseHit.artifact,
+      text: "Original release date",
+      kind: "note",
+      source_refs: [],
+    });
+  const { user } = await searchForRelease("zh");
+  const result = screen.getByRole("button", { name: releaseHit.text });
+  await user.click(result);
+  await user.click(screen.getByRole("button", { name: "重试" }));
+  expect(screen.getByRole("alert").textContent).toContain("认证服务暂时不可用");
+  expect(result.getAttribute("data-selected")).toBe("true");
+  await user.click(screen.getByRole("button", { name: "重试" }));
+  expect(screen.getByText("Original release date")).toBeTruthy();
+  expect(invoke).toHaveBeenLastCalledWith("atomic_memory_entry", {
+    generation: 1,
+    artifact: releaseHit.artifact,
+  });
+});
+
 test("retries the selected revision in Chinese after a newer revision is published", async () => {
   const revisions = new Map([[3, "Original release date"]]);
   const search = vi

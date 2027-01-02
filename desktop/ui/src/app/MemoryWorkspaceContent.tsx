@@ -462,7 +462,13 @@ function MemoryReadFeedback({
   if (
     !onRetry ||
     !code ||
-    !["timeout", "network", "server", "busy"].includes(code)
+    ![
+      "timeout",
+      "network",
+      "server",
+      "busy",
+      "authentication_unavailable",
+    ].includes(code)
   ) {
     return <ErrorFeedback error={error} language={language} />;
   }

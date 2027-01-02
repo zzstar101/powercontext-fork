@@ -93,7 +93,7 @@ Open **Memories** to browse the selected space. Use **Status** to filter and **L
 
 If a search times out, choose **Retry** to run the same keywords in the current space. You can also press **Tab** to focus **Retry**, then **Enter** or **Space**. If memory details time out, **Retry** keeps the results and opens the selected revision. For example, if someone publishes revision 4 while you wait for revision 3, Desktop still requests revision 3 and tells you if it is unavailable.
 
-Only one retry runs at a time. Retrying a read never repeats a save, edit, or forget request. If the connection is interrupted or you lose access, follow the connection or access instructions instead.
+Only one retry runs at a time. If authentication is temporarily unavailable and your connection and identity remain verified, you can retry the same search or revision again. Retrying a read never repeats a save, edit, or forget request. If the connection is interrupted or you lose access, follow the connection or access instructions instead.
 
 ## Explicit readiness and connection identity
 
