@@ -1,0 +1,27 @@
+{
+  "language": "zh",
+  "scope": "same verified space",
+  "query": "release",
+  "search_timeout_seconds": 15.12,
+  "detail_timeout_seconds": 15.1,
+  "controlled_delay_seconds": 16.2,
+  "search_requests": 3,
+  "search_hits": 2,
+  "exact_requests": [
+    3,
+    3,
+    3
+  ],
+  "same_artifact": true,
+  "latest_on_retry": 4,
+  "displayed_revision": 3,
+  "same_identity_checks": 26,
+  "search_and_detail": [
+    "native timeout",
+    "server 503 authentication_unavailable",
+    "success"
+  ],
+  "focus_restored_both": true,
+  "progress_visible_on_both_retries": true,
+  "desktop_writes": 0
+}
